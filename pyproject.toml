@@ -1,0 +1,54 @@
+[project]
+name = "sshton"
+version = "0.1.0"
+description = "Desktop SSH tunneling manager with gotun sidecar"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+	"pyside6>=6.7.0",
+	"qasync>=0.27.1",
+	"pydantic>=2.8.2",
+	"pydantic-settings>=2.3.4",
+	"pyyaml>=6.0.2",
+	"platformdirs>=4.2.2",
+	"keyring>=25.2.1",
+	"tenacity>=8.4.2",
+]
+
+[project.scripts]
+sshton = "sshton.__main__:main"
+
+[dependency-groups]
+dev = [
+	"pytest>=8.3.2",
+	"pytest-asyncio>=0.23.8",
+	"ruff>=0.5.7",
+	"mypy>=1.11.1",
+]
+
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC", "SIM"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+
+[tool.mypy]
+python_version = "3.12"
+warn_unused_configs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+disallow_untyped_defs = true
+ignore_missing_imports = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sshton"]
